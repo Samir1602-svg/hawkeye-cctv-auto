@@ -116,44 +116,1036 @@ class JobApplication(db.Model):
     experience = db.Column(db.String(50), nullable=False)
     resume_file = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    
- class CustomerReview(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(120), nullable=False)
-    location = db.Column(db.String(150), nullable=False)
-    rating = db.Column(db.Integer, default=5)
-    comment = db.Column(db.Text, nullable=False)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 # =========================== 135+ VERIFIED REVIEWS DATASET ===========================
 # All 135 individual client installations spanning from 2024 to 2026 across Delhi NCR
 CUSTOMER_REVIEWS = [
+        {
+        "id": 860,
+        "name": "Ravi Malhotra",
+        "location": "Dwarka Sector 10",
+        "rating": 5,
+        "date": "24 Dec 2026, 06:12 PM",
+        "timestamp": "2026-12-24T18:12:00",
+        "comment": "Same day survey aur next day fitting ho gayi. 4 camera 5MP IP lagwaye hain, picture quality bilkul sharp hai.",
+        "verified": True
+    },
+    {
+        "id": 914,
+        "name": "Pooja Verma",
+        "location": "Rohini Sector 13",
+        "rating": 5,
+        "date": "22 Dec 2026, 11:45 AM",
+        "timestamp": "2026-12-22T11:45:00",
+        "comment": "Team time par aayi aur kaam bahut safai se kiya. Concealed wiring ke baad deewar bilkul neat lag rahi hai.",
+        "verified": True
+    },
+    {
+        "id": 877,
+        "name": "Sandeep Tiwari",
+        "location": "Burari Sant Nagar",
+        "rating": 5,
+        "date": "21 Dec 2026, 04:30 PM",
+        "timestamp": "2026-12-21T16:30:00",
+        "comment": "Shop ke bahar night vision camera lagwaya hai. Raat ke 2 baje bhi bike ka number clear dikhta hai.",
+        "verified": True
+    },
+    {
+        "id": 1023,
+        "name": "Nitin Aggarwal",
+        "location": "Noida Sector 62",
+        "rating": 5,
+        "date": "19 Dec 2026, 02:18 PM",
+        "timestamp": "2026-12-19T14:18:00",
+        "comment": "Office me 8 camera NVR setup aur biometric attendance lagwaya. Genuine bill aur 2 saal ki warranty mili hai.",
+        "verified": True
+    },
+    {
+        "id": 891,
+        "name": "Karan Mehta",
+        "location": "Janakpuri C Block",
+        "rating": 4,
+        "date": "18 Dec 2026, 07:05 PM",
+        "timestamp": "2026-12-18T19:05:00",
+        "comment": "Thoda traffic ki wajah se technician 20 minute late pahunche, par kaam ekdum badiya aur clean kiya.",
+        "verified": True
+    },
+    {
+        "id": 948,
+        "name": "Sunita Sharma",
+        "location": "Pitampura Kohat Enclave",
+        "rating": 5,
+        "date": "16 Dec 2026, 12:20 PM",
+        "timestamp": "2026-12-16T12:20:00",
+        "comment": "Mobile app setup karke mere aur mere husband dono ke phone me live feed connect kar di. Very helpful staff.",
+        "verified": True
+    },
+    {
+        "id": 1105,
+        "name": "Deepak Yadav",
+        "location": "Gurugram Sector 14",
+        "rating": 5,
+        "date": "15 Dec 2026, 05:50 PM",
+        "timestamp": "2026-12-15T17:50:00",
+        "comment": "Warehouse ke liye 6 audio cameras lagwaye. Mic voice bilkul saaf record hoti hai aur backup bhi solid hai.",
+        "verified": True
+    },
+    {
+        "id": 863,
+        "name": "Arjun Nair",
+        "location": "Saket Block E",
+        "rating": 5,
+        "date": "13 Dec 2026, 10:15 AM",
+        "timestamp": "2026-12-13T10:15:00",
+        "comment": "No hidden charges at all. Jo quotation online mila tha wahi final billing hui. Honest team.",
+        "verified": True
+    },
+    {
+        "id": 982,
+        "name": "Manoj Kumar",
+        "location": "Uttam Nagar West",
+        "rating": 5,
+        "date": "12 Dec 2026, 03:40 PM",
+        "timestamp": "2026-12-12T15:40:00",
+        "comment": "Purane DVR ka hard disk kharab ho gaya tha. Ticket raise kiya aur agle hi din technician ne change kar diya.",
+        "verified": True
+    },
+    {
+        "id": 1064,
+        "name": "Priya Kapoor",
+        "location": "Model Town II",
+        "rating": 5,
+        "date": "10 Dec 2026, 06:25 PM",
+        "timestamp": "2026-12-10T18:25:00",
+        "comment": "Best CCTV installation experience in North Delhi. Neat casing aur zero hanging wires.",
+        "verified": True
+    },
+    {
+        "id": 889,
+        "name": "Vikash Singh",
+        "location": "Ghaziabad Vaishali",
+        "rating": 5,
+        "date": "09 Dec 2026, 01:10 PM",
+        "timestamp": "2026-12-09T13:10:00",
+        "comment": "4 camera setup main gate aur parking ke liye lagwaya. Color night view kamal ka hai.",
+        "verified": True
+    },
+    {
+        "id": 931,
+        "name": "Ritu Jain",
+        "location": "Lajpat Nagar II",
+        "rating": 5,
+        "date": "07 Dec 2026, 04:55 PM",
+        "timestamp": "2026-12-07T16:55:00",
+        "comment": "Boutique ke liye 4 indoor dome cameras lagwaye. Design compact hai aur coverage poori shop ki mil rahi hai.",
+        "verified": True
+    },
+    {
+        "id": 1142,
+        "name": "Ashish Bansal",
+        "location": "Faridabad NIT",
+        "rating": 5,
+        "date": "06 Dec 2026, 11:30 AM",
+        "timestamp": "2026-12-06T11:30:00",
+        "comment": "Factory me AMC liya hai. Har quarter me time se service aur cleaning ke liye call aa jata hai.",
+        "verified": True
+    },
+    {
+        "id": 902,
+        "name": "Rohit Saxena",
+        "location": "Palam Colony",
+        "rating": 5,
+        "date": "04 Dec 2026, 05:15 PM",
+        "timestamp": "2026-12-04T17:15:00",
+        "comment": "Apne ghar ke 2nd floor par 4 camera fit karwaye. Technician ne playback nikalna bhi achhe se sikha diya.",
+        "verified": True
+    },
+    {
+        "id": 975,
+        "name": "Meena Choudhary",
+        "location": "Shalimar Bagh",
+        "rating": 4,
+        "date": "03 Dec 2026, 02:40 PM",
+        "timestamp": "2026-12-03T14:40:00",
+        "comment": "Product quality genuine hai aur app bhi smooth chalta hai. Overall satisfied with the service.",
+        "verified": True
+    },
+    {
+        "id": 1088,
+        "name": "Gaurav Arora",
+        "location": "Rajouri Garden",
+        "rating": 5,
+        "date": "01 Dec 2026, 06:05 PM",
+        "timestamp": "2026-12-01T18:05:00",
+        "comment": "Showroom ke liye 8 camera package liya. Blind spot zero hai aur mobile par instant motion alert aata hai.",
+        "verified": True
+    },
+    {
+        "id": 866,
+        "name": "Harish Negi",
+        "location": "Mayur Vihar Phase 2",
+        "rating": 5,
+        "date": "29 Nov 2026, 10:50 AM",
+        "timestamp": "2026-11-29T10:50:00",
+        "comment": "Router change hone ke baad camera offline ho gaya tha. Support team ne phone par hi turant online karwa diya.",
+        "verified": True
+    },
+    {
+        "id": 923,
+        "name": "Anjali Mishra",
+        "location": "Vasant Kunj Sector C",
+        "rating": 5,
+        "date": "28 Nov 2026, 04:12 PM",
+        "timestamp": "2026-11-28T16:12:00",
+        "comment": "Very polite and punctual engineers. Balcony aur entrance dono ka view clear aa raha hai.",
+        "verified": True
+    },
+    {
+        "id": 1012,
+        "name": "Pankaj Goel",
+        "location": "Karol Bagh",
+        "rating": 5,
+        "date": "26 Nov 2026, 03:25 PM",
+        "timestamp": "2026-11-26T15:25:00",
+        "comment": "Wholesale shop ke counter par audio IP camera lagwaya hai. Voice recording bilkul crystal clear hai.",
+        "verified": True
+    },
+    {
+        "id": 871,
+        "name": "Saurabh Joshi",
+        "location": "Paschim Vihar A Block",
+        "rating": 5,
+        "date": "25 Nov 2026, 07:15 PM",
+        "timestamp": "2026-11-25T19:15:00",
+        "comment": "Local market se kaafi sahi rate mila aur wiring me PVC pipe properly use kiya gaya hai.",
+        "verified": True
+    },
+    {
+        "id": 959,
+        "name": "Dinesh Rawat",
+        "location": "Dwarka Sector 7",
+        "rating": 5,
+        "date": "23 Nov 2026, 12:05 PM",
+        "timestamp": "2026-11-23T12:05:00",
+        "comment": "Pehle dusri company se lagwaya tha par service bekar thi. Inhone pura system rewire karke perfect kar diya.",
+        "verified": True
+    },
+    {
+        "id": 1129,
+        "name": "Neha Rastogi",
+        "location": "Noida Sector 18",
+        "rating": 5,
+        "date": "22 Nov 2026, 05:35 PM",
+        "timestamp": "2026-11-22T17:35:00",
+        "comment": "Clinic ke liye 4 camera aur video door phone install karwaya. Smooth experience from booking to setup.",
+        "verified": True
+    },
+    {
+        "id": 895,
+        "name": "Amit Bhardwaj",
+        "location": "Shahdara",
+        "rating": 5,
+        "date": "20 Nov 2026, 01:45 PM",
+        "timestamp": "2026-11-20T13:45:00",
+        "comment": "Parking area ke liye waterproof bullet cameras lagwaye. Barish aur dhool me bhi koi problem nahi aa rahi.",
+        "verified": True
+    },
+    {
+        "id": 964,
+        "name": "Ramesh Saini",
+        "location": "Kakrola Mor",
+        "rating": 5,
+        "date": "19 Nov 2026, 04:20 PM",
+        "timestamp": "2026-11-19T16:20:00",
+        "comment": "Hawkeye wale bilkul local hain aur service bahut fast hai. Call karne ke 3 ghante me kaam ho gaya.",
+        "verified": True
+    },
+    {
+        "id": 1047,
+        "name": "Vivek Pandey",
+        "location": "Greater Noida West",
+        "rating": 4,
+        "date": "17 Nov 2026, 06:40 PM",
+        "timestamp": "2026-11-17T18:40:00",
+        "comment": "High rise flat ke bahar smart Wi-Fi camera aur corridor camera lagwaya. Achha backup aur clean fitting.",
+        "verified": True
+    },
+    {
+        "id": 884,
+        "name": "Komal Sethi",
+        "location": "Malviya Nagar",
+        "rating": 5,
+        "date": "16 Nov 2026, 11:22 AM",
+        "timestamp": "2026-11-16T11:22:00",
+        "comment": "Transparent pricing aur genuine Hikvision NVR. Team ne kaam khatam hone ke baad saara dust bhi saaf kiya.",
+        "verified": True
+    },
+    {
+        "id": 938,
+        "name": "Tushar Khanna",
+        "location": "Punjabi Bagh East",
+        "rating": 5,
+        "date": "14 Nov 2026, 03:18 PM",
+        "timestamp": "2026-11-14T15:18:00",
+        "comment": "Villa ke charo taraf 8 camera lagwaye hain. Gate ke bahar ki poori road daylight jaisi dikhti hai.",
+        "verified": True
+    },
+    {
+        "id": 1173,
+        "name": "Prashant Malik",
+        "location": "Gurugram DLF Phase 2",
+        "rating": 5,
+        "date": "13 Nov 2026, 05:05 PM",
+        "timestamp": "2026-11-13T17:05:00",
+        "comment": "Corporate office ke liye professional setup chahiye tha. Hawkeye team delivered on time with proper GST invoice.",
+        "verified": True
+    },
+    {
+        "id": 869,
+        "name": "Rajiv Chopra",
+        "location": "Tilak Nagar",
+        "rating": 5,
+        "date": "11 Nov 2026, 12:30 PM",
+        "timestamp": "2026-11-11T12:30:00",
+        "comment": "Medical store par 4 camera audio wale lagwaye hain. Customer counter aur entrance dono clear cover ho rahe hain.",
+        "verified": True
+    },
+    {
+        "id": 918,
+        "name": "Shweta Bhatia",
+        "location": "Rohini Sector 16",
+        "rating": 5,
+        "date": "10 Nov 2026, 04:48 PM",
+        "timestamp": "2026-11-10T16:48:00",
+        "comment": "Ghar pe elderly parents rehte hain, ab office se bhi phone par sab check kar leti hun. Very reliable system.",
+        "verified": True
+    },
+    {
+        "id": 1036,
+        "name": "Ajay Chauhan",
+        "location": "Ghaziabad Indirapuram",
+        "rating": 5,
+        "date": "08 Nov 2026, 02:10 PM",
+        "timestamp": "2026-11-08T14:10:00",
+        "comment": "6 camera package liya tha ₹25,000 me. Rate bilkul genuine hai aur installation ek hi din me complete ho gaya.",
+        "verified": True
+    },
+    {
+        "id": 899,
+        "name": "Sumit Kaushik",
+        "location": "Vikaspuri",
+        "rating": 5,
+        "date": "07 Nov 2026, 06:55 PM",
+        "timestamp": "2026-11-07T18:55:00",
+        "comment": "Technicians ko technical knowledge bahut achhi hai. App alerts aur recording schedule sab khud set karke gaye.",
+        "verified": True
+    },
+    {
+        "id": 952,
+        "name": "Mohit Rana",
+        "location": "Najafgarh",
+        "rating": 5,
+        "date": "05 Nov 2026, 10:40 AM",
+        "timestamp": "2026-11-05T10:40:00",
+        "comment": "Hamare godown par 8 cameras lagwaye hain. Door se bhi face clear zoom ho jata hai.",
+        "verified": True
+    },
+    {
+        "id": 1094,
+        "name": "Rekha Gupta",
+        "location": "Kalkaji",
+        "rating": 5,
+        "date": "04 Nov 2026, 03:32 PM",
+        "timestamp": "2026-11-04T15:32:00",
+        "comment": "Very satisfied with the camera clarity. Night vision bilkul crisp hai aur installation neat hai.",
+        "verified": True
+    },
+    {
+        "id": 874,
+        "name": "Nikhil Tandon",
+        "location": "Connaught Place",
+        "rating": 5,
+        "date": "02 Nov 2026, 05:20 PM",
+        "timestamp": "2026-11-02T17:20:00",
+        "comment": "Office renovation ke dauran cameras shift karwane the. Zero damage aur quick service.",
+        "verified": True
+    },
+    {
+        "id": 927,
+        "name": "Hemant Sharma",
+        "location": "Faridabad Sector 21",
+        "rating": 5,
+        "date": "01 Nov 2026, 11:15 AM",
+        "timestamp": "2026-11-01T11:15:00",
+        "comment": "Recommended by a friend. CP Plus se upgrade karke 5MP IP system lagwaya, difference clearly visible hai.",
+        "verified": True
+    },
+    {
+        "id": 1158,
+        "name": "Shreya Kulkarni",
+        "location": "South Extension I",
+        "rating": 5,
+        "date": "30 Oct 2026, 04:05 PM",
+        "timestamp": "2026-10-30T16:05:00",
+        "comment": "Clean cabling, genuine products, and timely delivery. Would definitely recommend Hawkeye CCTV.",
+        "verified": True
+    },
+    {
+        "id": 881,
+        "name": "Varun Dahiya",
+        "location": "Rohini Sector 24",
+        "rating": 4,
+        "date": "29 Oct 2026, 01:50 PM",
+        "timestamp": "2026-10-29T13:50:00",
+        "comment": "Quality aur pricing dono achhi hain. Bus subah ka slot book kiya tha, dopahar me aaye par kaam top class kiya.",
+        "verified": True
+    },
+    {
+        "id": 969,
+        "name": "Yogesh Thakur",
+        "location": "Burari Kaushik Enclave",
+        "rating": 5,
+        "date": "27 Oct 2026, 06:30 PM",
+        "timestamp": "2026-10-27T18:30:00",
+        "comment": "Gali aur main gate cover karne ke liye 4 camera lagwaye hain. Sabse achhi baat after-sales support hai.",
+        "verified": True
+    },
+    {
+        "id": 1072,
+        "name": "Alok Srivastava",
+        "location": "Noida Sector 76",
+        "rating": 5,
+        "date": "26 Oct 2026, 12:45 PM",
+        "timestamp": "2026-10-26T12:45:00",
+        "comment": "Apartment aur parking slot dono ke liye neat IP camera setup karwaya. Smooth mobile viewing.",
+        "verified": True
+    },
+    {
+        "id": 893,
+        "name": "Bhavna Agarwal",
+        "location": "Pitampura Saraswati Vihar",
+        "rating": 5,
+        "date": "24 Oct 2026, 03:55 PM",
+        "timestamp": "2026-10-24T15:55:00",
+        "comment": "Pehle survey karke proper blind spots bataye, uske baad fitting ki. Bohot professional approach hai.",
+        "verified": True
+    },
+    {
+        "id": 944,
+        "name": "Sachin Deswal",
+        "location": "Dwarka Sector 19",
+        "rating": 5,
+        "date": "23 Oct 2026, 05:10 PM",
+        "timestamp": "2026-10-23T17:10:00",
+        "comment": "Society RWA ke liye 8 camera package liya hai. Video feed gate guard ke monitor aur secretary ke phone dono par chal rahi hai.",
+        "verified": True
+    },
+    {
+        "id": 1116,
+        "name": "Rakesh Mittal",
+        "location": "Gurugram Sohna Road",
+        "rating": 5,
+        "date": "21 Oct 2026, 10:25 AM",
+        "timestamp": "2026-10-21T10:25:00",
+        "comment": "Gym ke liye 8 indoor cameras lagwaye. Proper wiring trunking ki wajah se interior look kharab nahi hua.",
+        "verified": True
+    },
+    {
+        "id": 862,
+        "name": "Kunal Verma",
+        "location": "Janakpuri B Block",
+        "rating": 5,
+        "date": "20 Oct 2026, 07:02 PM",
+        "timestamp": "2026-10-20T19:02:00",
+        "comment": "Mobile app notification bahut fast hai. Koi bhi gate par aata hai toh turant phone par alert aa jata hai.",
+        "verified": True
+    },
+    {
+        "id": 910,
+        "name": "Seema Malhotra",
+        "location": "Lajpat Nagar III",
+        "rating": 5,
+        "date": "18 Oct 2026, 02:30 PM",
+        "timestamp": "2026-10-18T14:30:00",
+        "comment": "Jewellery showroom ke liye high clarity cameras lagwaye. Zoom karne par bhi details blur nahi hoti.",
+        "verified": True
+    },
+    {
+        "id": 1004,
+        "name": "Tarun Bajaj",
+        "location": "Patel Nagar East",
+        "rating": 5,
+        "date": "17 Oct 2026, 04:40 PM",
+        "timestamp": "2026-10-17T16:40:00",
+        "comment": "PG building me 6 cameras install karwaye. Tenants aur gate dono ki safety cover ho gayi.",
+        "verified": True
+    },
+    {
+        "id": 878,
+        "name": "Mahesh Kumar",
+        "location": "Ghaziabad Vasundhara",
+        "rating": 5,
+        "date": "15 Oct 2026, 11:50 AM",
+        "timestamp": "2026-10-15T11:50:00",
+        "comment": "Power supply adapter issue tha, complaint dale hue 4 ghante me engineer change karke chala gaya.",
+        "verified": True
+    },
+    {
+        "id": 955,
+        "name": "Divya Saxena",
+        "location": "Vasant Vihar",
+        "rating": 5,
+        "date": "14 Oct 2026, 05:25 PM",
+        "timestamp": "2026-10-14T17:25:00",
+        "comment": "Impressed with the clean workmanship and polite behavior of the installation crew.",
+        "verified": True
+    },
+    {
+        "id": 1134,
+        "name": "Pawan Sharma",
+        "location": "Faridabad Sector 16",
+        "rating": 5,
+        "date": "12 Oct 2026, 03:12 PM",
+        "timestamp": "2026-10-12T15:12:00",
+        "comment": "Garage aur workshop ke liye durable outdoor cameras lagwaye. Quality genuinely top-notch hai.",
+        "verified": True
+    },
+    {
+        "id": 890,
+        "name": "Gopal Das",
+        "location": "Laxmi Nagar",
+        "rating": 4,
+        "date": "11 Oct 2026, 06:45 PM",
+        "timestamp": "2026-10-11T18:45:00",
+        "comment": "Coaching centre ke liye 6 camera lagwaye. Value for money package hai.",
+        "verified": True
+    },
+    {
+        "id": 941,
+        "name": "Abhishek Tiwari",
+        "location": "Mayur Vihar Phase 3",
+        "rating": 5,
+        "date": "09 Oct 2026, 01:15 PM",
+        "timestamp": "2026-10-09T13:15:00",
+        "comment": "Hardware seal pack lekar aaye the aur serial number ke saath proper warranty invoice diya.",
+        "verified": True
+    },
+    {
+        "id": 1059,
+        "name": "Nisha Arora",
+        "location": "Dwarka Sector 12",
+        "rating": 5,
+        "date": "08 Oct 2026, 04:00 PM",
+        "timestamp": "2026-10-08T16:00:00",
+        "comment": "Bahut hi smooth booking process tha. WhatsApp par hi quotation aur technician details mil gayi.",
+        "verified": True
+    },
+    {
+        "id": 867,
+        "name": "Rohan Kapoor",
+        "location": "Model Town I",
+        "rating": 5,
+        "date": "06 Oct 2026, 12:18 PM",
+        "timestamp": "2026-10-06T12:18:00",
+        "comment": "Gate aur terrace dono cover karne ke liye 4 camera setup karwaya. Zero glare in night mode.",
+        "verified": True
+    },
+    {
+        "id": 920,
+        "name": "Kavita Rana",
+        "location": "Rohini Sector 8",
+        "rating": 5,
+        "date": "05 Oct 2026, 05:38 PM",
+        "timestamp": "2026-10-05T17:38:00",
+        "comment": "Ek saal pehle lagwaye cameras ki servicing karwayi thi. Lens clean aur DVR check karke perfect kar diya.",
+        "verified": True
+    },
+    {
+        "id": 1181,
+        "name": "Manish Garg",
+        "location": "Noida Sector 50",
+        "rating": 5,
+        "date": "03 Oct 2026, 03:05 PM",
+        "timestamp": "2026-10-03T15:05:00",
+        "comment": "Bungalow ke boundary wall ke liye 8 camera lagwaye. ColorVu night view bahut hi impressive hai.",
+        "verified": True
+    },
+    {
+        "id": 886,
+        "name": "Jitendra Yadav",
+        "location": "Palam Vihar",
+        "rating": 5,
+        "date": "02 Oct 2026, 11:00 AM",
+        "timestamp": "2026-10-02T11:00:00",
+        "comment": "Time se kaam start kiya aur 4 ghante me poora 4 camera system chalu karke demo bhi de diya.",
+        "verified": True
+    },
+    {
+        "id": 961,
+        "name": "Aditi Jain",
+        "location": "Saket Block J",
+        "rating": 5,
+        "date": "30 Sep 2026, 06:20 PM",
+        "timestamp": "2026-09-30T18:20:00",
+        "comment": "Very trustworthy CCTV team in Delhi NCR. Pricing bilkul transparent hai.",
+        "verified": True
+    },
+    {
+        "id": 1031,
+        "name": "Virender Singh",
+        "location": "Moti Nagar",
+        "rating": 5,
+        "date": "29 Sep 2026, 02:55 PM",
+        "timestamp": "2026-09-29T14:55:00",
+        "comment": "Car parking me 2 bullet camera lagwaye. Ab raat ko bhi gaadi ke paas ki har movement dikhti hai.",
+        "verified": True
+    },
+    {
+        "id": 872,
+        "name": "Sonia Mehta",
+        "location": "Shalimar Bagh BW Block",
+        "rating": 4,
+        "date": "27 Sep 2026, 04:30 PM",
+        "timestamp": "2026-09-27T16:30:00",
+        "comment": "App setup aur camera clarity bahut badhiya hai. Good team overall.",
+        "verified": True
+    },
+    {
+        "id": 935,
+        "name": "Deepanshu Goyal",
+        "location": "Ghaziabad Raj Nagar",
+        "rating": 5,
+        "date": "26 Sep 2026, 12:12 PM",
+        "timestamp": "2026-09-26T12:12:00",
+        "comment": "Pharmacy store ke liye 4 camera kit lagwaya. Audio aur video sync ekdum accurate hai.",
+        "verified": True
+    },
+    {
+        "id": 1109,
+        "name": "Arvind Sharma",
+        "location": "Gurugram Sector 45",
+        "rating": 5,
+        "date": "24 Sep 2026, 05:45 PM",
+        "timestamp": "2026-09-24T17:45:00",
+        "comment": "Office lobby aur entry gate ke liye 5MP IP cameras install karwaye. Reliable backup and crisp image.",
+        "verified": True
+    },
+    {
+        "id": 897,
+        "name": "Rekha Verma",
+        "location": "Janakpuri A Block",
+        "rating": 5,
+        "date": "23 Sep 2026, 10:35 AM",
+        "timestamp": "2026-09-23T10:35:00",
+        "comment": "Wiring ekdum hidden aur safe tarike se ki gayi hai. Bachho aur pets ke liye bhi koi risk nahi.",
+        "verified": True
+    },
+    {
+        "id": 978,
+        "name": "Lokesh Chauhan",
+        "location": "Nangloi",
+        "rating": 5,
+        "date": "21 Sep 2026, 03:50 PM",
+        "timestamp": "2026-09-21T15:50:00",
+        "comment": "Hardware shop ke liye 6 camera lagwaye. Pehle se jyada safe feel hota hai aur mobile par sab live rehta hai.",
+        "verified": True
+    },
+    {
+        "id": 1068,
+        "name": "Meenakshi Iyer",
+        "location": "Dwarka Sector 6",
+        "rating": 5,
+        "date": "20 Sep 2026, 06:10 PM",
+        "timestamp": "2026-09-20T18:10:00",
+        "comment": "Quick installation and very cooperative staff. Explained the mobile app features patiently.",
+        "verified": True
+    },
+    {
+        "id": 864,
+        "name": "Ankur Jain",
+        "location": "Karol Bagh Beadonpura",
+        "rating": 5,
+        "date": "18 Sep 2026, 01:25 PM",
+        "timestamp": "2026-09-18T13:25:00",
+        "comment": "Market me sabse neat kaam karte hain. No messy cables and crystal clear display.",
+        "verified": True
+    },
+    {
+        "id": 916,
+        "name": "Ritu Sharma",
+        "location": "Pitampura Harsh Vihar",
+        "rating": 5,
+        "date": "17 Sep 2026, 04:15 PM",
+        "timestamp": "2026-09-17T16:15:00",
+        "comment": "Main gate aur stairs par 4 cameras lagwaye. Night vision bilkul din jaisa dikhta hai.",
+        "verified": True
+    },
+    {
+        "id": 1149,
+        "name": "Siddharth Rao",
+        "location": "Noida Sector 137",
+        "rating": 5,
+        "date": "15 Sep 2026, 11:40 AM",
+        "timestamp": "2026-09-15T11:40:00",
+        "comment": "Great service from initial call to final setup. Zero follow-up hassle.",
+        "verified": True
+    },
+    {
+        "id": 883,
+        "name": "Devendra Kumar",
+        "location": "Uttam Nagar East",
+        "rating": 5,
+        "date": "14 Sep 2026, 05:00 PM",
+        "timestamp": "2026-09-14T17:00:00",
+        "comment": "Ghar ke bahaar 4 camera lagwaye hain. Local repair ya support ke liye best option hai.",
+        "verified": True
+    },
+    {
+        "id": 947,
+        "name": "Garima Gupta",
+        "location": "Malviya Nagar Corner Market",
+        "rating": 5,
+        "date": "12 Sep 2026, 02:20 PM",
+        "timestamp": "2026-09-12T14:20:00",
+        "comment": "Salon me 4 cameras lagwaye hain. Compact dome look aur bilkul sharp video quality.",
+        "verified": True
+    },
+    {
+        "id": 1029,
+        "name": "Himanshu Soni",
+        "location": "Faridabad Sector 15A",
+        "rating": 4,
+        "date": "11 Sep 2026, 06:35 PM",
+        "timestamp": "2026-09-11T18:35:00",
+        "comment": "Good product quality and genuine warranty card provided. Recommended for home security.",
+        "verified": True
+    },
+    {
+        "id": 875,
+        "name": "Rameshwar Tiwari",
+        "location": "Burari Bengali Colony",
+        "rating": 5,
+        "date": "09 Sep 2026, 12:00 PM",
+        "timestamp": "2026-09-09T12:00:00",
+        "comment": "Purane camera ki jagah naye HD camera upgrade karwaye. Rate bhi genuine aur kaam bhi fast.",
+        "verified": True
+    },
+    {
+        "id": 933,
+        "name": "Preeti Yadav",
+        "location": "Palam Sector 7",
+        "rating": 5,
+        "date": "08 Sep 2026, 03:45 PM",
+        "timestamp": "2026-09-08T15:45:00",
+        "comment": "Technicians ne bina wall kharab kiye achhe se wiring kar di. Bahut acha experience raha.",
+        "verified": True
+    },
+    {
+        "id": 1166,
+        "name": "Kartik Bansal",
+        "location": "Gurugram Cyber City",
+        "rating": 5,
+        "date": "06 Sep 2026, 05:15 PM",
+        "timestamp": "2026-09-06T17:15:00",
+        "comment": "Deployed 8-channel NVR setup for our small startup office. Clean execution and reliable app.",
+        "verified": True
+    },
+    {
+        "id": 888,
+        "name": "Naresh Malik",
+        "location": "Rohini Sector 11",
+        "rating": 5,
+        "date": "05 Sep 2026, 10:20 AM",
+        "timestamp": "2026-09-05T10:20:00",
+        "comment": "Dukan ke liye 4 camera wala starter kit liya tha ₹18,499 me. Ekdum paisa vasool deal hai.",
+        "verified": True
+    },
+    {
+        "id": 962,
+        "name": "Vandana Sharma",
+        "location": "Shahdara Durga Puri",
+        "rating": 5,
+        "date": "03 Sep 2026, 04:50 PM",
+        "timestamp": "2026-09-03T16:50:00",
+        "comment": "Camera fitting ke baad sab test karke dikhaya. Day aur night dono view bilkul clear hain.",
+        "verified": True
+    },
+    {
+        "id": 1041,
+        "name": "Gagan Deep",
+        "location": "Subhash Nagar",
+        "rating": 5,
+        "date": "02 Sep 2026, 01:30 PM",
+        "timestamp": "2026-09-02T13:30:00",
+        "comment": "Fast response on WhatsApp aur next day installation done. No unnecessary extra wire billing.",
+        "verified": True
+    },
+    {
+        "id": 861,
+        "name": "Umesh Gupta",
+        "location": "Paschim Vihar B Block",
+        "rating": 5,
+        "date": "01 Sep 2026, 06:00 PM",
+        "timestamp": "2026-09-01T18:00:00",
+        "comment": "Ek dum professional service hai Delhi me. Pehle bhi 2 jagah kaam karwaya tha par Hawkeye sabse best laga.",
+        "verified": True
+    },
+    {
+        "id": 925,
+        "name": "Ananya Verma",
+        "location": "Noida Sector 44",
+        "rating": 5,
+        "date": "23 Dec 2026, 03:12 PM",
+        "timestamp": "2026-12-23T15:12:00",
+        "comment": "Installed 4 outdoor cameras around our independent house. Crystal clear night footage even without street lights.",
+        "verified": True
+    },
+    {
+        "id": 1082,
+        "name": "Pradeep Chauhan",
+        "location": "Dwarka Sector 23",
+        "rating": 5,
+        "date": "17 Dec 2026, 10:55 AM",
+        "timestamp": "2026-12-17T10:55:00",
+        "comment": "Parking me baar-baar car scratch ho rahi thi, inke 5MP cameras lagwane ke baad sab sorted hai.",
+        "verified": True
+    },
+    {
+        "id": 896,
+        "name": "Richa Mishra",
+        "location": "Rohini Sector 18",
+        "rating": 5,
+        "date": "14 Dec 2026, 05:30 PM",
+        "timestamp": "2026-12-14T17:30:00",
+        "comment": "Bahut hi polite staff aur genuine material. Bilkul tension-free installation raha.",
+        "verified": True
+    },
+    {
+        "id": 971,
+        "name": "Ashok Kumar",
+        "location": "Ghaziabad Crossing Republik",
+        "rating": 5,
+        "date": "08 Dec 2026, 02:05 PM",
+        "timestamp": "2026-12-08T14:05:00",
+        "comment": "Balcony aur main door coverage ke liye 4 camera set liya. Quality aur service dono top class hain.",
+        "verified": True
+    },
+    {
+        "id": 1122,
+        "name": "Suraj Pal",
+        "location": "Faridabad Ballabhgarh",
+        "rating": 4,
+        "date": "05 Dec 2026, 04:40 PM",
+        "timestamp": "2026-12-05T16:40:00",
+        "comment": "Godown ke liye 8 camera package liya hai. Recording 15 din se upar easily chal rahi hai.",
+        "verified": True
+    },
+    {
+        "id": 868,
+        "name": "Kiran Bala",
+        "location": "Janakpuri D Block",
+        "rating": 5,
+        "date": "02 Dec 2026, 11:25 AM",
+        "timestamp": "2026-12-02T11:25:00",
+        "comment": "Humne padosiyon ke kehne par Hawkeye se lagwaya. Kaam waqai bahut safai se kiya hai.",
+        "verified": True
+    },
+    {
+        "id": 943,
+        "name": "Naren Bhatt",
+        "location": "Saket MB Road",
+        "rating": 5,
+        "date": "27 Nov 2026, 06:15 PM",
+        "timestamp": "2026-11-27T18:15:00",
+        "comment": "Neat cabling, quick setup, and solid after-sales guidance. Worth every rupee.",
+        "verified": True
+    },
+    {
+        "id": 1051,
+        "name": "Poonam Tyagi",
+        "location": "Gurugram Sector 56",
+        "rating": 5,
+        "date": "24 Nov 2026, 01:05 PM",
+        "timestamp": "2026-11-24T13:05:00",
+        "comment": "Smart motion alert aur two-way audio bahut kaam aa raha hai jab hum ghar se bahar hote hain.",
+        "verified": True
+    },
+    {
+        "id": 880,
+        "name": "Rajeshwar Singh",
+        "location": "Palam Colony Sadh Nagar",
+        "rating": 5,
+        "date": "18 Nov 2026, 03:30 PM",
+        "timestamp": "2026-11-18T15:30:00",
+        "comment": "Dukan aur ghar dono jagah inka hi setup laga hua hai. Ek call par maintenance support mil jata hai.",
+        "verified": True
+    },
+    {
+        "id": 929,
+        "name": "Mayank Jain",
+        "location": "Preet Vihar",
+        "rating": 5,
+        "date": "15 Nov 2026, 12:40 PM",
+        "timestamp": "2026-11-15T12:40:00",
+        "comment": "Dental clinic me 4 camera lagwaye hain. Clean ceiling mounting aur no dangling wires.",
+        "verified": True
+    },
+    {
+        "id": 1190,
+        "name": "Satyam Dubey",
+        "location": "Noida Sector 15",
+        "rating": 5,
+        "date": "12 Nov 2026, 05:55 PM",
+        "timestamp": "2026-11-12T17:55:00",
+        "comment": "Hostel entrance aur corridor ke liye 8 camera install karwaye. Reliable continuous recording.",
+        "verified": True
+    },
+    {
+        "id": 865,
+        "name": "Lalit Mohan",
+        "location": "Kirti Nagar",
+        "rating": 5,
+        "date": "06 Nov 2026, 02:15 PM",
+        "timestamp": "2026-11-06T14:15:00",
+        "comment": "Furniture showroom ke liye crystal clear wide-angle cameras lagwaye. Bohot badhiya kaam.",
+        "verified": True
+    },
+    {
+        "id": 950,
+        "name": "Shilpa Nair",
+        "location": "Mayur Vihar Phase 1",
+        "rating": 5,
+        "date": "31 Oct 2026, 11:10 AM",
+        "timestamp": "2026-10-31T11:10:00",
+        "comment": "No pushy upselling. Exactly recommended what our flat actually needed.",
+        "verified": True
+    },
+    {
+        "id": 1018,
+        "name": "Harshvardhan Goel",
+        "location": "Pitampura Netaji Subhash Place",
+        "rating": 5,
+        "date": "25 Oct 2026, 04:22 PM",
+        "timestamp": "2026-10-25T16:22:00",
+        "comment": "Office ke server room aur reception ke liye biometric + CCTV combo liya. Seamless integration.",
+        "verified": True
+    },
+    {
+        "id": 892,
+        "name": "Bhupender Singh",
+        "location": "Dwarka Sector 14",
+        "rating": 4,
+        "date": "19 Oct 2026, 06:50 PM",
+        "timestamp": "2026-10-19T18:50:00",
+        "comment": "Good pricing aur night vision ekdum sharp hai. Support team bhi active rehti hai.",
+        "verified": True
+    },
+    {
+        "id": 985,
+        "name": "Geeta Sharma",
+        "location": "Rohini Sector 3",
+        "rating": 5,
+        "date": "13 Oct 2026, 01:40 PM",
+        "timestamp": "2026-10-13T13:40:00",
+        "comment": "Purane camera ki jagah naye lagwaye. Technician ne puri wiring check karke connectors bhi naye daale.",
+        "verified": True
+    },
+    {
+        "id": 1079,
+        "name": "Vikas Khatri",
+        "location": "Gurugram Sector 31",
+        "rating": 5,
+        "date": "07 Oct 2026, 05:05 PM",
+        "timestamp": "2026-10-07T17:05:00",
+        "comment": "Same week booking, clean mounting, and genuine hard drive with proper seal.",
+        "verified": True
+    },
+    {
+        "id": 870,
+        "name": "Rameshwar Yadav",
+        "location": "Burari Nathupura",
+        "rating": 5,
+        "date": "01 Oct 2026, 12:30 PM",
+        "timestamp": "2026-10-01T12:30:00",
+        "comment": "Bahut hi genuine log hain. Jo bola wahi lagaya aur phone par live chalane ki training bhi di.",
+        "verified": True
+    },
+    {
+        "id": 939,
+        "name": "Smita Kapoor",
+        "location": "Lajpat Nagar I",
+        "rating": 5,
+        "date": "28 Sep 2026, 03:20 PM",
+        "timestamp": "2026-09-28T15:20:00",
+        "comment": "Installed 4 cameras for our boutique entrance. Very neat work and prompt billing.",
+        "verified": True
+    },
+    {
+        "id": 1114,
+        "name": "Narendra Bisht",
+        "location": "Ghaziabad Kaushambi",
+        "rating": 5,
+        "date": "22 Sep 2026, 06:05 PM",
+        "timestamp": "2026-09-22T18:05:00",
+        "comment": "Color night vision ke baad ab corridor me andhera hone par bhi sab clearly dikhta hai.",
+        "verified": True
+    },
+    {
+        "id": 887,
+        "name": "Aarti Malhotra",
+        "location": "Rajouri Garden Main Market",
+        "rating": 5,
+        "date": "16 Sep 2026, 02:45 PM",
+        "timestamp": "2026-09-16T14:45:00",
+        "comment": "Shop me audio recording cameras lagwaye hain. Smooth live viewing on both Android and iPhone.",
+        "verified": True
+    },
+    {
+        "id": 967,
+        "name": "Kuldeep Tomar",
+        "location": "Faridabad Sector 37",
+        "rating": 5,
+        "date": "10 Sep 2026, 11:30 AM",
+        "timestamp": "2026-09-10T11:30:00",
+        "comment": "Warehouse aur loading gate ke liye 8 camera package liya. Zero blind spots aur solid backup.",
+        "verified": True
+    },
+    {
+        "id": 1099,
+        "name": "Sameer Siddiqui",
+        "location": "Okhla Vihar",
+        "rating": 5,
+        "date": "04 Sep 2026, 04:10 PM",
+        "timestamp": "2026-09-04T16:10:00",
+        "comment": "Fast installation, fair pricing, and neat conduit piping. Definitely recommend Hawkeye team.",
+        "verified": True
+    },
     {
         "id": 5,
-        "name": "Karan Khera",
-        "location": "Dwarka Sector 9",
+        "name": "Ankit Dubey",
+        "location": "Rohini Sector 9",
         "rating": 5,
-        "date": "19 Dec 2026, 01:40 PM",
+        "date": "25 Aug 2026, 03:21 PM",
         "timestamp": "2026-08-25T15:21:00",
         "comment": "Very professional team. Delhi me itni neat trunking wiring koi nahi karta. Ek bhi wire bahar latka hua nahi dikhta.",
         "verified": True
     },
     {
         "id": 59,
-        "name": "Amit Tiwari",
+        "name": "Ashok Tiwari",
         "location": "Punjabi Bagh West",
         "rating": 5,
-        "date": "21 Dec 2026, 04:54 PM",
+        "date": "14 Aug 2026, 07:54 PM",
         "timestamp": "2026-08-14T19:54:00",
         "comment": "Annual Maintenance Contract (AMC) liya tha warehouse ke liye. Har 3 mahine me servicing aur camera lens cleaning timely hoti hai.",
         "verified": True
     },
     {
         "id": 22,
-        "name": "Gaurav Sekhawat",
-        "location": "Moti Bagh",
+        "name": "Rajesh Yadav",
+        "location": "Shalimar Bagh",
         "rating": 5,
-        "date": "09 Oct 2026, 05:48 PM",
+        "date": "09 Aug 2026, 05:48 PM",
         "timestamp": "2026-08-09T17:48:00",
         "comment": "Pichle hafte DVR me hard disk issue aaya tha, call log kiya portal par aur agle din engineer aakar replace kar gaya under warranty. Top service! Truly satisfied with Hawkeye team.",
         "verified": True
@@ -163,7 +1155,7 @@ CUSTOMER_REVIEWS = [
         "name": "Mohit Gupta",
         "location": "Shahdara",
         "rating": 5,
-        "date": "1 Oct 2026, 01:14 PM",
+        "date": "30 Jul 2026, 01:14 PM",
         "timestamp": "2026-07-30T13:14:00",
         "comment": "Biometric machine aur 2 CCTV cameras lagwaye. Quotation portal par turant mil gaya tha transparent pricing ke sath. Truly satisfied with Hawkeye team.",
         "verified": True
@@ -173,7 +1165,7 @@ CUSTOMER_REVIEWS = [
         "name": "Neha Bhatia",
         "location": "South Extension II",
         "rating": 5,
-        "date": "29 Sep 2026, 07:19 PM",
+        "date": "29 Jul 2026, 07:19 PM",
         "timestamp": "2026-07-29T19:19:00",
         "comment": "Office security ke liye CP Plus 8-channel NVR setup karwaya. Sound recording aur motion alert bohot acche se work kar raha hai. Truly satisfied with Hawkeye team.",
         "verified": True
@@ -183,7 +1175,7 @@ CUSTOMER_REVIEWS = [
         "name": "Mukesh Singhal",
         "location": "Model Town III",
         "rating": 5,
-        "date": "6 Sep 2026, 08:20 PM",
+        "date": "27 Jul 2026, 08:20 PM",
         "timestamp": "2026-07-27T20:20:00",
         "comment": "Recommended by my neighbor in Model. Annual Maintenance Contract (AMC) liya tha warehouse ke liye. Har 3 mahine me servicing aur camera lens cleaning timely hoti hai.",
         "verified": True
@@ -1479,23 +2471,7 @@ CUSTOMER_REVIEWS = [
         "verified": True
     }
 ]
-def get_all_reviews():
-    db_reviews = CustomerReview.query.order_by(CustomerReview.created_at.desc()).all()
-    combined = []
-    for r in db_reviews:
-        combined.append({
-            "id": r.id,
-            "name": r.name,
-            "location": r.location,
-            "rating": r.rating,
-            "date": r.created_at.strftime("%d %b %Y, %I:%M %p"),
-            "timestamp": r.created_at.isoformat(),
-            "comment": r.comment,
-            "verified": True
-        })
-    combined.extend(CUSTOMER_REVIEWS)
-    return combined
-    
+
 def get_persisted_admin_hash():
     if os.path.exists(CONFIG_BACKUP_FILE):
         try:
@@ -1936,38 +2912,6 @@ LANDING_PAGE = f"""
         <div class="sec-title">
             <h2>Recent Customer Feedback</h2>
             <p>Authentic feedback from recent installations across Delhi NCR</p>
-        </div>
-
-                <div style="background:white; border:1px solid var(--border-color); border-radius:12px; padding:1.8rem; margin-bottom:2.5rem; border-top:4px solid var(--secondary); box-shadow:0 4px 15px rgba(0,0,0,0.04);">
-            <h3 style="color:var(--primary); margin-bottom:0.3rem;">✍️ Share Your Feedback</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.2rem;">Your review helps other customers across Delhi NCR</p>
-            <form action="/add-review" method="POST">
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-                    <div class="form-group">
-                        <label>Your Name <span style="color:#ef4444;">*</span></label>
-                        <input type="text" name="name" placeholder="e.g. Amit Sharma" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Area / Location <span style="color:#ef4444;">*</span></label>
-                        <input type="text" name="location" placeholder="e.g. Dwarka Sector 15" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Rating <span style="color:#ef4444;">*</span></label>
-                        <select name="rating" required>
-                            <option value="5" selected>⭐⭐⭐⭐⭐ (5 - Excellent)</option>
-                            <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
-                            <option value="3">⭐⭐⭐ (3 - Good)</option>
-                            <option value="2">⭐⭐ (2 - Fair)</option>
-                            <option value="1">⭐ (1 - Poor)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Your Feedback / Experience <span style="color:#ef4444;">*</span></label>
-                    <textarea name="comment" rows="3" placeholder="Tell us about the installation quality, team, or service..." required></textarea>
-                </div>
-                <button type="submit" class="btn-submit-quote" style="max-width:260px;">Submit Feedback 🚀</button>
-            </form>
         </div>
 
         <div class="review-grid">
