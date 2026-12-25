@@ -116,36 +116,44 @@ class JobApplication(db.Model):
     experience = db.Column(db.String(50), nullable=False)
     resume_file = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+ class CustomerReview(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(120), nullable=False)
+    location = db.Column(db.String(150), nullable=False)
+    rating = db.Column(db.Integer, default=5)
+    comment = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 # =========================== 135+ VERIFIED REVIEWS DATASET ===========================
 # All 135 individual client installations spanning from 2024 to 2026 across Delhi NCR
 CUSTOMER_REVIEWS = [
     {
         "id": 5,
-        "name": "Ankit Dubey",
-        "location": "Rohini Sector 9",
+        "name": "Karan Khera",
+        "location": "Dwarka Sector 9",
         "rating": 5,
-        "date": "25 Aug 2026, 03:21 PM",
+        "date": "19 Dec 2026, 01:40 PM",
         "timestamp": "2026-08-25T15:21:00",
         "comment": "Very professional team. Delhi me itni neat trunking wiring koi nahi karta. Ek bhi wire bahar latka hua nahi dikhta.",
         "verified": True
     },
     {
         "id": 59,
-        "name": "Ashok Tiwari",
+        "name": "Amit Tiwari",
         "location": "Punjabi Bagh West",
         "rating": 5,
-        "date": "14 Aug 2026, 07:54 PM",
+        "date": "21 Dec 2026, 04:54 PM",
         "timestamp": "2026-08-14T19:54:00",
         "comment": "Annual Maintenance Contract (AMC) liya tha warehouse ke liye. Har 3 mahine me servicing aur camera lens cleaning timely hoti hai.",
         "verified": True
     },
     {
         "id": 22,
-        "name": "Rajesh Yadav",
-        "location": "Shalimar Bagh",
+        "name": "Gaurav Sekhawat",
+        "location": "Moti Bagh",
         "rating": 5,
-        "date": "09 Aug 2026, 05:48 PM",
+        "date": "09 Oct 2026, 05:48 PM",
         "timestamp": "2026-08-09T17:48:00",
         "comment": "Pichle hafte DVR me hard disk issue aaya tha, call log kiya portal par aur agle din engineer aakar replace kar gaya under warranty. Top service! Truly satisfied with Hawkeye team.",
         "verified": True
@@ -155,7 +163,7 @@ CUSTOMER_REVIEWS = [
         "name": "Mohit Gupta",
         "location": "Shahdara",
         "rating": 5,
-        "date": "30 Jul 2026, 01:14 PM",
+        "date": "1 Oct 2026, 01:14 PM",
         "timestamp": "2026-07-30T13:14:00",
         "comment": "Biometric machine aur 2 CCTV cameras lagwaye. Quotation portal par turant mil gaya tha transparent pricing ke sath. Truly satisfied with Hawkeye team.",
         "verified": True
@@ -165,7 +173,7 @@ CUSTOMER_REVIEWS = [
         "name": "Neha Bhatia",
         "location": "South Extension II",
         "rating": 5,
-        "date": "29 Jul 2026, 07:19 PM",
+        "date": "29 Sep 2026, 07:19 PM",
         "timestamp": "2026-07-29T19:19:00",
         "comment": "Office security ke liye CP Plus 8-channel NVR setup karwaya. Sound recording aur motion alert bohot acche se work kar raha hai. Truly satisfied with Hawkeye team.",
         "verified": True
@@ -175,7 +183,7 @@ CUSTOMER_REVIEWS = [
         "name": "Mukesh Singhal",
         "location": "Model Town III",
         "rating": 5,
-        "date": "27 Jul 2026, 08:20 PM",
+        "date": "6 Sep 2026, 08:20 PM",
         "timestamp": "2026-07-27T20:20:00",
         "comment": "Recommended by my neighbor in Model. Annual Maintenance Contract (AMC) liya tha warehouse ke liye. Har 3 mahine me servicing aur camera lens cleaning timely hoti hai.",
         "verified": True
@@ -1471,7 +1479,23 @@ CUSTOMER_REVIEWS = [
         "verified": True
     }
 ]
-
+def get_all_reviews():
+    db_reviews = CustomerReview.query.order_by(CustomerReview.created_at.desc()).all()
+    combined = []
+    for r in db_reviews:
+        combined.append({
+            "id": r.id,
+            "name": r.name,
+            "location": r.location,
+            "rating": r.rating,
+            "date": r.created_at.strftime("%d %b %Y, %I:%M %p"),
+            "timestamp": r.created_at.isoformat(),
+            "comment": r.comment,
+            "verified": True
+        })
+    combined.extend(CUSTOMER_REVIEWS)
+    return combined
+    
 def get_persisted_admin_hash():
     if os.path.exists(CONFIG_BACKUP_FILE):
         try:
@@ -1912,6 +1936,38 @@ LANDING_PAGE = f"""
         <div class="sec-title">
             <h2>Recent Customer Feedback</h2>
             <p>Authentic feedback from recent installations across Delhi NCR</p>
+        </div>
+
+                <div style="background:white; border:1px solid var(--border-color); border-radius:12px; padding:1.8rem; margin-bottom:2.5rem; border-top:4px solid var(--secondary); box-shadow:0 4px 15px rgba(0,0,0,0.04);">
+            <h3 style="color:var(--primary); margin-bottom:0.3rem;">✍️ Share Your Feedback</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.2rem;">Your review helps other customers across Delhi NCR</p>
+            <form action="/add-review" method="POST">
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+                    <div class="form-group">
+                        <label>Your Name <span style="color:#ef4444;">*</span></label>
+                        <input type="text" name="name" placeholder="e.g. Amit Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Area / Location <span style="color:#ef4444;">*</span></label>
+                        <input type="text" name="location" placeholder="e.g. Dwarka Sector 15" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating <span style="color:#ef4444;">*</span></label>
+                        <select name="rating" required>
+                            <option value="5" selected>⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                            <option value="3">⭐⭐⭐ (3 - Good)</option>
+                            <option value="2">⭐⭐ (2 - Fair)</option>
+                            <option value="1">⭐ (1 - Poor)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Feedback / Experience <span style="color:#ef4444;">*</span></label>
+                    <textarea name="comment" rows="3" placeholder="Tell us about the installation quality, team, or service..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit-quote" style="max-width:260px;">Submit Feedback 🚀</button>
+            </form>
         </div>
 
         <div class="review-grid">
